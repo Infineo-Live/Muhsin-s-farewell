@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Farewell Game</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+    <div id="front-page" class="front-page">
+        <img src="assets/frontpage_logo.png" alt="One Day in Office" class="front-logo">
+        <button id="front-play-btn" class="front-play-btn">
+            <img src="assets/frontpage_play.png" alt="Click to Play">
+        </button>
+    </div>
+
+    <main id="game-scene" class="game-scene" style="display: none;">
+
+        <div class="slideshow-stage">
+            <img id="slide-image-current" class="slide-image slide-image--current" src="" alt="">
+            <img id="slide-image-next" class="slide-image slide-image--next" src="" alt="">
+        </div>
+
+        <nav id="story-controls" class="story-controls">
+            <button type="button" id="story-next-button" class="story-next-button" aria-label="Continue to the next slide" hidden>
+                <span aria-hidden="true">➜</span>
+            </button>
+
+            <section id="chapter-question" class="chapter-question" hidden>
+                <p id="chapter-question-text" class="chapter-question__text"></p>
+                <div class="chapter-question__actions">
+                    <button id="no-button" type="button" class="answer-button answer-button--no"></button>
+                    <button id="yes-button" type="button" class="answer-button answer-button--yes"></button>
+                </div>
+            </section>
+        </nav>
+
+
+    </main>
+
+    <div id="farewell-screen" class="farewell-screen" hidden>
+        <div class="farewell-glass-panel">
+            <p class="farewell-line farewell-heading">Every office has desks.</p>
+            <p class="farewell-line farewell-heading">Every team has projects.</p>
+            <p class="farewell-line farewell-heading farewell-heading-last">But only a few become family.</p>
+            
+            <p class="farewell-line farewell-middle">Thank you for every laugh, every late-night sprint,</p>
+            <p class="farewell-line farewell-middle">every helping hand, and every memory.</p>
+            
+            <p class="farewell-line farewell-italic">No matter where life takes you next,</p>
+            <p class="farewell-line farewell-italic farewell-italic-last">you'll always have a place in our story.</p>
+            
+            <p class="farewell-line farewell-wish">Wishing you endless success,</p>
+            <p class="farewell-line farewell-wish">happiness,</p>
+            <p class="farewell-line farewell-wish">and adventures ahead. ❤️</p>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/game.js"></script>
+    <script>
+        const frontPage = document.getElementById('front-page');
+        const playBtn = document.getElementById('front-play-btn');
+        const gameScene = document.getElementById('game-scene');
+
+        playBtn.addEventListener('click', () => {
+            frontPage.style.opacity = '0';
+            frontPage.style.visibility = 'hidden';
+            
+            setTimeout(() => {
+                frontPage.style.display = 'none';
+                gameScene.style.display = '';
+            }, 400);
+        });
+    </script>
+</body>
+
+</html>
